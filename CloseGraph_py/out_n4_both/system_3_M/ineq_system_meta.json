@@ -1,0 +1,23 @@
+{
+  "n": 4,
+  "system": "System 3-M",
+  "num_variables": 2516,
+  "num_free_coordinates": 2515,
+  "fixed_variable_id": 0,
+  "fixed_variable_value": 0,
+  "num_constraints_single": 92,
+  "num_constraints_pair": 32973,
+  "num_constraints_total": 33065,
+  "sense": ">=",
+  "rhs": 0,
+  "coefficients": "+1 / -1",
+  "files": {
+    "variables": "variables.csv",
+    "constraints_single": "constraints_single.csv",
+    "constraints_pair": "constraints_pair.csv"
+  },
+  "column_meaning": {
+    "constraints_single": "H_B - H_A >= 0",
+    "constraints_pair": "H_B + H_C - H_A - H_D >= 0, D = cl(B union C)"
+  }
+}

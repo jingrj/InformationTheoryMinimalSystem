@@ -1,0 +1,104 @@
+Program Files: main.cpp (set.h + set.cpp) (close.h + close.cpp)
+(closegraph.h + closegraph.cpp) 
+
+In (set.h + set.cpp), we define a struction named "Set" which store a set as an
+array and a struction named "Dual" which store a dual set as two arrays.
+
+In (close.h + close.cpp), we define a struction named "CloseSet" to store close
+sets. "CloseSet" has four parts: integer "n", Set "I", an array composed of n
+Sets "C" and an array composes of n Sets "R".
+
+"n" means this close set is in an n*n block. "I" contains the indexes of all
+diags in close set. For i = 1,2,...,n, C[i] contains all row indexes of elements
+in i-th column and not in close set except diags. For j = 1,2,3,...,n, R[j]
+contains all column indexes of elements in j-th row and not in close set except
+diags. (Actually, C has C[0],...,C[n-1], R has R[0],...,R[n-1], because the 
+index of array in C/C++ starts from 0)
+
+For example, n = 4, set S = {1,2,3,4,5,8,10,15}. Then CloseSet S contains: n =
+4, I = {1}, C[1] = {3,4}, C[2] = {4}, C[3] = {2}, C[4] = {3}, 
+R[1] = {}, R[2] = {3}, R[3] = {1}, R[4] = {1,2}
+
++---+---+---+---+
+| 1 | 2 | 3 | 4 |
++---+---+---+---+
+| 5 | 6 | 7 | 8 |
++---+---+---+---+
+| 9 |10 |11 |12 |
++---+---+---+---+
+|13 |14 |15 |16 |
++---+---+---+---+
+
+In (closegraph.h + closegraph.cpp), we define a struction named "Graph" to store the
+close graph. The close graph has two linkedlist, which represents vertices and
+edges.
+The construction of close graph is shown in a picture named
+"LinkedList.png".In a Graph, has five items: the number of vertices named
+"vernum", the number of edges named "edgenum", integer "n", a pointer to Vertex
+of index 0 named "verhead" which is an empty Vertex and a pointer to Edge of
+index 0 which is an empty Edge. Then the vertices will store in Vertex of index
+from 1 to vernum and the edges will store in Edge of index from 1 to edgenum.
+
+In main.cpp, it is the main part of this program which store the algorithm how
+to generate close graph and the final system with the input "n".
+
+---------------------------------------------------------------------------------
+Compile and Run:
+In the Command Line, compile the program, get "makeSys" as follows:
+> make
+
+In the Commad Line, run this program to get "set.txt", "edge.txt",
+"system.txt", "DataNum.txt", "constraint.txt" as follows:
+> ./makeSys [n]
+
+-------------------------------------------------------------------------------
+The Output of "./makeSys":
+
+set.txt contains all close sets(including the empty set as the first close set)
+
+edge.txt contains all edges
+
+system.txt contains the coefficient matrix of System which is stored as a sparse
+matrix
+
+DataNum.txt contains the number information of coefficient matrix: row number,
+column numebr and the number of non-zero coefficients
+
+constraint.txt:
+the first line is "n"
+other lines have three types:
+1. "A" + number: It means the set on the row of this number in set.txt is some
+{W_i} and there is a constraint: "H(W_i) <= A"
+2. "B" + number: It means the set on the row of this number in set.txt is some
+{S_ij} and there is a constraint: "H(W_ij) <= B"
+3. "1" + number: It means the set on the row of this number in set.txt contains
+all variables  and there is a constraint: "H(X_N) >= 1"
+
+--------------------------------------------------------------------------------
+Test:
+
+We will use glpk to test the final system. First of all, we need to do "bash
+add.sh DataNum.txt system.txt" to add the number information of coefficient
+matrix to the first line of system.txt in order to get information when
+reading system.txt.
+
+Then, go to file "Test_GLPK" and do "make" in the Command Line to get
+"Change.exe". Do "./Change ../system.txt ../constraint.txt" to
+get a data file named "Data.dat" using in GLPK.
+
+At last, do "glpsol -m test.mod -d ../Data.dat target.dat -o target.so" by normal method or 
+"glpsol -m test_dual.mod -d ../Data.dat target.dat -o target.so" by dual method. The
+result will be stored in a file named "target.so".
+
+"target.dat" stores the objective function which is "Acoef * A + Bcoef * B".
+For example, when the objective function is "4 * A+6 * B >= 3", "target.dat"
+is
+"
+param Acoef:=4;
+param Bcoef:=6;
+".
+
+Then, after glpsol, check the "objective" in "target.so" is 3 or not.
+
+Two sample objective inequality is "4 * A + 6 * B >= 3" and "2 * A + B >= 1"
+which have been proved.

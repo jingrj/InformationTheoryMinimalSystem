@@ -1,0 +1,9 @@
+System 3 for n = 4
+Closed sets including the empty set = 3362
+Free entropy coordinates = 3361
+Single-cover inequalities = 164
+Cover-pair inequalities = 40227
+Total inequalities = 40391
+Sense = >=, right-hand side = 0
+Output directory = out_n4_both/system_3
+Elapsed time = 0.11 seconds
